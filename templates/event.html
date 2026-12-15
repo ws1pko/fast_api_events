@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.title }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', path='css/event.css') }}">{% endblock %}
+
+{% block content %}
+  <section>
+    <div class="wrap">
+      <div class="mut">Каталог / {{ event.category }}</div>
+      <h2>{{ event.title }}</h2>
+
+      <div class="two">
+
+        <!-- Схема зала -->
+        <div class="box">
+          <div class="screen"></div>
+          <p class="mut center">СЦЕНА</p>
+
+          <div class="hall">
+            {% for row in hall %}
+              <b>{{ row.label }}</b>
+              {% for s in row.left %}<i class="{{ s }}"></i>{% endfor %}
+              <b></b>
+              {% for s in row.right %}<i class="{{ s }}"></i>{% endfor %}
+            {% endfor %}
+          </div>
+
+          <div class="leg center">
+            <span><b class="free"></b>Партер 900 ₽</span>
+            <span><b class="vip"></b>VIP 1 500 ₽</span>
+            <span><b class="sel"></b>Выбрано</span>
+            <span><b class="x"></b>Занято</span>
+          </div>
+        </div>
+
+        <!-- Выбранные места -->
+        <div class="box">
+          <span class="tag">{{ event.category }}</span>
+          <h3>{{ event.title }}</h3>
+          <p class="mut">{{ event.date }} · {{ event.place }}{% if event.hall %}, {{ event.hall }}{% endif %}</p>
+
+          {% for s in seats %}
+            <div class="line"><span>Ряд {{ s.row }}, место {{ s.seat }}</span><b>{{ s.price|rub }}</b></div>
+          {% endfor %}
+
+          <div class="total"><span>Итого</span><span>{{ total|rub }}</span></div>
+          <a class="btn block" href="{{ url_for('cart') }}">В корзину</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+{% endblock %}

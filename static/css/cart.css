@@ -1,0 +1,73 @@
+
+.ci {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.ci .t {
+    height: 70px;
+    border-radius: 10px;
+}
+
+.pay {
+    margin-top: 24px;
+}
+
+
+.ci button.remove-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 10px;
+    padding: 7px 14px;
+
+    appearance: none;
+    border: 1px solid #e63960;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #e63960;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease,
+                transform 0.15s ease;
+}
+
+.ci button.remove-item:hover {
+    background: #e63960;
+    color: white;
+}
+
+.ci button.remove-item:active {
+    transform: scale(0.96);
+}
+
+.cart-empty {
+    padding: 24px 0;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.pay:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .ci {
+        grid-template-columns: 70px 1fr;
+    }
+
+    .ci > b {
+        grid-column: 2;
+    }
+}

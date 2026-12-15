@@ -1,0 +1,14 @@
+{# Карточка события — используется на главной, в каталоге и в избранном #}
+{% macro event_card(e) %}
+<div class="ev">
+  <div class="img {{ e.cover }}">{{ e.category }}</div>
+  <div class="b">
+    <div class="mut">{{ e.date }} · {{ e.place }}</div>
+    <h3>{{ e.title }}</h3>
+    <div class="row">
+      <span>от {{ e.price_from|rub }}</span>
+      <a class="btn" href="{{ url_for('event_page', event_id=e.id) }}">Купить</a>
+    </div>
+  </div>
+</div>
+{% endmacro %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', path='css/account.css') }}">{% endblock %}
+
+{% block content %}
+  <section>
+    <div class="wrap">
+      <div class="acc">
+
+        <aside class="box">
+          <div class="who">
+            <i></i>
+            <div><b>{{ user.name }}</b><div class="mut">{{ user.email }}</div></div>
+          </div>
+          <div class="side">
+            <a href="{{ url_for('account_tickets') }}"{% if section == 'tickets' %} class="on"{% endif %}>Мои билеты</a>
+            <a href="{{ url_for('account_orders') }}"{% if section == 'orders' %} class="on"{% endif %}>История заказов</a>
+            <a href="{{ url_for('account_favorites') }}"{% if section == 'favorites' %} class="on"{% endif %}>Избранное</a>
+            <a href="{{ url_for('account_profile') }}"{% if section == 'profile' %} class="on"{% endif %}>Профиль</a>
+            <a href="{{ url_for('logout') }}">Выйти</a>
+          </div>
+        </aside>
+
+        <div>
+          {% block account_content %}{% endblock %}
+        </div>
+
+      </div>
+    </div>
+  </section>
+{% endblock %}

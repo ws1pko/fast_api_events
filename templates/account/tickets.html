@@ -1,0 +1,25 @@
+{% extends "account/_layout.html" %}
+
+{% block title %}Мои билеты{% endblock %}
+
+{% block account_content %}
+  <h2>Мои билеты</h2>
+
+  <div class="tabs">
+    <span class="on">Предстоящие</span>
+    <span>Прошедшие</span>
+  </div>
+
+  {% for t in tickets %}
+    <div class="stub">
+      <div class="m">
+        <span class="tag">{{ t.category }}</span>
+        <h3>{{ t.title }}</h3>
+        <div class="mut">{{ t.when }}<br>{{ t.seats }}</div>
+        <br>
+        <a class="btn alt small" href="#">Скачать PDF</a>
+      </div>
+      <div class="s"><span class="mut">дек</span><b>{{ t.day }}</b></div>
+    </div>
+  {% endfor %}
+{% endblock %}

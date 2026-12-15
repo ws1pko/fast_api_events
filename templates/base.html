@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} — Кулиса</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/base.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+      <a class="logo" href="{{ url_for('index') }}"><i></i>Кулиса</a>
+
+      <nav>
+        <a href="{{ url_for('index') }}"{% if active == 'home' %} class="on"{% endif %}>Главная</a>
+        <a href="{{ url_for('events') }}"{% if active == 'catalog' %} class="on"{% endif %}>Каталог</a>
+      </nav>
+
+      <div class="actions">
+        <a class="btn sun" href="{{ url_for('login') }}">Войти</a>
+        <a class="btn teal{% if active == 'cart' %} on{% endif %}" href="{{ url_for('cart') }}">Корзина</a>
+      </div>
+
+      <label for="menu-toggle" class="burger">☰</label>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <div class="logo"><i></i>Кулиса</div>
+        Афиша событий Ульяновска
+      </div>
+      <div>
+        Ульяновск, ул. Гончарова, 1<br>
+        +7 (8422) 00-00-00<br>
+        info@kulisa.example
+      </div>
+      <div>© 2026 Кулиса</div>
+    </div>
+  </footer>
+
+</body>
+</html>

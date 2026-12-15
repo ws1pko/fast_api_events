@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Корзина{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', path='css/cart.css') }}">{% endblock %}
+
+{% block content %}
+  <section>
+    <div class="wrap">
+      <h2>Корзина и оформление</h2>
+
+      <div class="two">
+
+        <div class="box">
+          {% for item in items %}
+            <div class="ci">
+              <div class="t {{ item.cover }}"></div>
+              <div>
+                <b>{{ item.title }}</b>
+                <div class="mut">{{ item.meta }}</div>
+              </div>
+              <b>{{ item.price|rub }}</b>
+            </div>
+          {% endfor %}
+
+          <div class="total"><span>К оплате</span><span>{{ total|rub }}</span></div>
+        </div>
+
+        <div class="box">
+          <h3>Контакты для билетов</h3>
+
+          <label>Имя</label>
+          <input class="in" value="{{ form.name }}">
+
+          <label>E-mail</label>
+          <input class="in{% if errors.email %} err{% endif %}" value="{{ form.email }}">
+          {% if errors.email %}<div class="help">{{ errors.email }}</div>{% endif %}
+
+          <label>Телефон</label>
+          <input class="in" value="{{ form.phone }}" placeholder="+7 (___) ___-__-__">
+
+          <button class="btn block pay">Оплатить {{ total|rub }}</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <script src="{{ url_for('static', path='js/cart.js') }}" defer></script>
+{% endblock %}

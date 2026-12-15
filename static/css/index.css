@@ -1,0 +1,33 @@
+/* index.css — главная страница */
+
+.hero { padding: 56px 0 72px; color: #fff; background: var(--ink); }
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero h1 { font-size: 44px; margin-bottom: 16px; }
+.hero p  { max-width: 480px; margin-bottom: 28px; color: #C5CCE0; }
+
+/* блок подписки */
+section.flush-top { padding-top: 0; }
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.subscribe { display: flex; gap: 10px; }
+.subscribe .in { width: 240px; }
+
+@media (max-width: 768px) {
+  .hero { padding: 32px 0 40px; }
+  .hero h1 { font-size: 30px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+}

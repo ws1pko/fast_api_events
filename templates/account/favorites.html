@@ -1,0 +1,12 @@
+{% extends "account/_layout.html" %}
+{% from "macros.html" import event_card with context %}
+
+{% block title %}Избранное{% endblock %}
+
+{% block account_content %}
+  <h2>Избранное</h2>
+
+  <div class="grid cols-2">
+    {% for e in events %}{{ event_card(e) }}{% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "account/_layout.html" %}
+
+{% block title %}История заказов{% endblock %}
+
+{% block account_content %}
+  <h2>История заказов</h2>
+
+  <div class="box">
+    {% for o in orders %}
+      <div class="line">
+        <span>
+          <b>Заказ №{{ o.number }}</b><br>
+          <span class="mut">{{ o.date }} · {{ o.what }}</span>
+        </span>
+        <span class="right">
+          <b>{{ o.total|rub }}</b><br>
+          {% if o.paid %}<span class="st ok">Оплачен</span>{% else %}<span class="st no">Отменён</span>{% endif %}
+        </span>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

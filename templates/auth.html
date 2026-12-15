@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{% if mode == 'login' %}Вход{% else %}Регистрация{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', path='css/auth.css') }}">{% endblock %}
+
+{% block content %}
+  <div class="wrap">
+    <div class="box auth">
+
+      {% if mode == 'login' %}
+
+        <h2>Вход</h2>
+
+        <label>E-mail</label>
+        <input class="in" type="email" placeholder="you@mail.ru">
+
+        <label>Пароль</label>
+        <input class="in" type="password">
+
+        <div class="chk"><i></i>Запомнить меня</div>
+        <button class="btn block">Войти</button>
+
+        <p class="mut">Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a></p>
+
+      {% else %}
+
+        <h2>Регистрация</h2>
+
+        <label>Имя</label>
+        <input class="in" placeholder="Анна Петрова">
+
+        <label>E-mail</label>
+        <input class="in" type="email" placeholder="you@mail.ru">
+
+        <label>Телефон</label>
+        <input class="in" placeholder="+7 (___) ___-__-__">
+
+        <div class="f2">
+          <div>
+            <label>Пароль</label>
+            <input class="in" type="password">
+          </div>
+          <div>
+            <label>Повторите пароль</label>
+            <input class="in" type="password">
+          </div>
+        </div>
+
+        <div class="chk"><i></i>Согласен с условиями сервиса</div>
+        <button class="btn block">Создать аккаунт</button>
+
+        <p class="mut">Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a></p>
+
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

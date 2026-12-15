@@ -1,0 +1,33 @@
+{% extends "account/_layout.html" %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block account_content %}
+  <h2>Профиль</h2>
+
+  <div class="box">
+    <h3>Личные данные</h3>
+    <div class="f2">
+      <div><label>Имя</label><input class="in" value="{{ user.first_name }}"></div>
+      <div><label>Фамилия</label><input class="in" value="{{ user.last_name }}"></div>
+      <div><label>E-mail</label><input class="in" value="{{ user.email }}"></div>
+      <div><label>Телефон</label><input class="in" value="{{ user.phone }}"></div>
+    </div>
+    <button class="btn">Сохранить</button>
+  </div>
+
+  <div class="box">
+    <h3>Смена пароля</h3>
+    <div class="f2">
+      <div><label>Новый пароль</label><input class="in" type="password"></div>
+      <div><label>Повторите пароль</label><input class="in" type="password"></div>
+    </div>
+    <button class="btn alt">Изменить пароль</button>
+  </div>
+
+  <div class="box">
+    <h3>Уведомления</h3>
+    <div class="tg"><span>Напоминать о событиях на почту</span><i class="on"></i></div>
+    <div class="tg"><span>Новости и скидки</span><i></i></div>
+  </div>
+{% endblock %}

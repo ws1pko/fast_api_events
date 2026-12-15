@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "macros.html" import event_card with context %}
+
+{% block title %}Каталог{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', path='css/events.css') }}">{% endblock %}
+
+{% block content %}
+  <section>
+    <div class="wrap">
+      <h2>Каталог событий</h2>
+
+      <div class="filters">
+        <span class="on">Все</span>
+        <span>Концерты</span>
+        <span>Театр</span>
+        <span>Фестивали</span>
+        <span>Выставки</span>
+        <select><option>Любая дата</option></select>
+        <select><option>Цена: любая</option></select>
+        <input placeholder="Поиск по названию">
+      </div>
+
+      <div class="grid">
+        {% for e in events %}{{ event_card(e) }}{% endfor %}
+      </div>
+    </div>
+  </section>
+  <script src="{{ url_for('static', path='js/events-filter.js') }}" defer></script>
+{% endblock %}
