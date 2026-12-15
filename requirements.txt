@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+jinja2
+passlib[bcrypt]
+sqlalchemy
+python-jose
+python-jose[cryptography]

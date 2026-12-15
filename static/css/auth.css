@@ -4,6 +4,9 @@
 .auth h2 { text-align: center; }
 .auth p.mut { margin-top: 16px; text-align: center; }
 .auth p.mut a { font-weight: 700; color: var(--hot); }
+.auth form > label { display: block; margin-top: 14px; }
+.auth form .in { width: 100%; }
+.auth-error { padding: 12px 14px; border-radius: 10px; color: #8b1e1e; background: #fff0ef; }
 
 .chk { display: flex; align-items: center; gap: 10px; margin: 16px 0; font-size: 14px; }
 

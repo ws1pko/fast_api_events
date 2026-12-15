@@ -22,7 +22,12 @@
       </nav>
 
       <div class="actions">
-        <a class="btn sun" href="{{ url_for('login') }}">Войти</a>
+        {% if user and user.is_active %}
+          <a class="btn sun{% if active == 'account' %} on{% endif %}"
+            href="{{ url_for('account_tickets') }}">Личный кабинет</a>
+        {% else %}
+          <a class="btn sun" href="{{ url_for('login') }}">Войти</a>
+        {% endif %}
         <a class="btn teal{% if active == 'cart' %} on{% endif %}" href="{{ url_for('cart') }}">Корзина</a>
       </div>
 
